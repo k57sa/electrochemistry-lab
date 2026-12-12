@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ElectroChem Lab | من الإلكترون إلى الطاقة</title>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap');
+:root{--bg:#07111f;--panel:#102137;--panel2:#0b1b2c;--blue:#38bdf8;--cyan:#67e8f9;--green:#4ade80;--gold:#fbbf24;--red:#fb7185;--text:#f1f5f9;--muted:#9db0c5;--border:#29435d}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(ellipse at 50% -15%,#153958 0,transparent 42%),var(--bg);color:var(--text);font-family:Cairo,sans-serif}
+header{position:sticky;top:0;z-index:20;display:flex;align-items:center;justify-content:space-between;gap:14px;padding:13px 5%;background:#081625ed;backdrop-filter:blur(14px);border-bottom:1px solid var(--border)}
+.logo{font-size:21px;font-weight:800;color:var(--blue);direction:ltr;white-space:nowrap}.header-tools{display:flex;align-items:center;gap:8px}
+button,.navbtn{font-family:inherit;cursor:pointer;border:1px solid var(--blue);background:var(--blue);color:#061321;padding:10px 15px;border-radius:10px;font-weight:800;transition:.2s}
+button:hover,.navbtn:hover{transform:translateY(-2px);filter:brightness(1.12)}button.secondary,.navbtn.secondary{background:transparent;color:var(--blue)}button:disabled{opacity:.45;cursor:not-allowed;transform:none}
+.hero{text-align:center;padding:54px 18px 30px}.eyebrow{color:var(--cyan);font-weight:700;letter-spacing:1px}.hero h1{font-size:clamp(34px,6vw,60px);margin:8px 0}.hero h1 span{color:var(--blue)}.hero p{max-width:760px;margin:12px auto;color:var(--muted);line-height:2}
+.container{width:min(1220px,92%);margin:auto;padding:10px 0 60px}.section-title{font-size:25px;margin:32px 0 15px}.section-sub{color:var(--muted);margin-top:-9px;line-height:1.9}
+.quicknav{display:flex;gap:9px;flex-wrap:wrap;justify-content:center;margin:16px auto 30px}.quicknav a{color:var(--cyan);text-decoration:none;border:1px solid var(--border);background:#0c2033;padding:9px 13px;border-radius:10px;font-size:13px}.quicknav a:hover{border-color:var(--blue);background:#12314a}
+.lab{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:17px}.viewer{height:480px;position:relative;overflow:hidden;border:1px solid var(--border);border-radius:18px;background:radial-gradient(ellipse at center,#193c59,#091625 75%)}#scene{width:100%;height:100%;display:block}.viewer-label,.viewer-help{position:absolute;background:#07111fcc;border:1px solid #365570;border-radius:9px;padding:7px 11px;font-size:12px;pointer-events:none}.viewer-label{top:13px;right:13px}.viewer-help{bottom:12px;left:12px;color:#b6c9da}
+.sidebar{display:flex;flex-direction:column;gap:12px}.panel,.card{background:linear-gradient(145deg,#11263c,#0d1d30);border:1px solid var(--border);border-radius:15px;padding:17px}.panel h3,.card h3{margin:0 0 10px}.voltage{font-size:38px;color:var(--green);font-weight:800;text-align:center;direction:ltr}.small{font-size:12px;color:var(--muted);line-height:1.9}.equation{direction:ltr;text-align:center;background:#081827;padding:12px;border-radius:9px;margin:9px 0;font-size:16px;overflow-wrap:anywhere}
+.controls{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.controls button{font-size:13px}.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:13px;margin-top:16px}.grid2{display:grid;grid-template-columns:repeat(2,1fr);gap:13px}.info-card{background:var(--panel);border:1px solid var(--border);border-radius:14px;padding:17px}.info-card p,.card p{color:var(--muted);font-size:13px;line-height:1.9;margin:5px 0}
+.explanation{display:none;margin-top:17px;padding:19px;border:1px solid #2787a9;background:#0b2436;border-radius:15px;line-height:2}.explanation.show{display:block}.explanation h3{color:var(--cyan)}
+.module{scroll-margin-top:85px;margin-top:38px;padding-top:8px}.module-head{display:flex;align-items:end;justify-content:space-between;gap:12px;flex-wrap:wrap}.module-head p{color:var(--muted);font-size:13px;margin:0}
+.search{width:min(360px,100%);background:#071827;border:1px solid var(--border);border-radius:10px;padding:11px 13px;color:var(--text);font:inherit}
+.periodic{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:7px;margin-top:15px}.element{min-height:83px;text-align:center;padding:8px 3px;border-radius:10px;border:1px solid #31506a;background:linear-gradient(145deg,#13314b,#0b1d30);cursor:pointer;transition:.18s}.element:hover{border-color:var(--cyan);transform:translateY(-3px)}.element b{display:block;font-size:21px;color:var(--cyan);direction:ltr}.element span{display:block;font-size:10px;color:var(--muted)}.element small{font-size:10px;color:#d8e5ef}
+.detail{margin-top:13px;min-height:74px;background:#081827;border:1px solid var(--border);border-radius:12px;padding:14px;color:var(--muted);line-height:1.9}.toolrow{display:flex;gap:9px;flex-wrap:wrap;align-items:center}.select,.field{background:#081827;border:1px solid var(--border);border-radius:9px;padding:10px;color:var(--text);font:inherit}.field{width:120px}
+.result{margin-top:12px;padding:13px;border-radius:10px;background:#081827;border:1px solid var(--border);line-height:1.9;min-height:50px}
+.quiz-q{font-size:18px;line-height:1.8}.answers{display:grid;grid-template-columns:repeat(2,1fr);gap:9px;margin:14px 0}.answers button{background:#102a40;color:var(--text);border-color:#31506a;text-align:right}.answers button.correct{border-color:var(--green);background:#103426}.answers button.wrong{border-color:var(--red);background:#3a1722}
+.progress{height:8px;background:#071827;border-radius:20px;overflow:hidden;margin:12px 0}.progress span{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--blue),var(--green));transition:width .3s}
+footer{text-align:center;padding:25px;border-top:1px solid var(--border);color:var(--muted);font-size:12px;margin-top:35px}
+@media(max-width:850px){.lab{grid-template-columns:1fr}.sidebar{display:grid;grid-template-columns:repeat(2,1fr)}.periodic{grid-template-columns:repeat(5,1fr)}}
+@media(max-width:560px){header{padding:10px 4%}.logo{font-size:16px}.header-tools button{padding:8px;font-size:11px}.hero{padding-top:35px}.viewer{height:360px}.sidebar,.grid3,.grid2{grid-template-columns:1fr}.answers{grid-template-columns:1fr}.periodic{grid-template-columns:repeat(3,1fr)}}
+</style>
+</head>
+<body>
+<header><div class="logo">ElectroChem Lab</div><div class="header-tools"><button class="secondary" id="soundToggle" aria-pressed="true">🔊 الصوت: يعمل</button><button class="secondary" id="topBtn">↑ الأعلى</button></div></header>
+<section class="hero"><div class="eyebrow">منصة تعليمية تفاعلية في الكيمياء</div><h1>من الإلكترون <span>إلى الطاقة</span></h1><p>اكتشف كيف تتحول الطاقة الكيميائية إلى طاقة كهربائية، وافهم الأكسدة والاختزال من خلال محاكاة ثلاثية الأبعاد وأدوات علمية واختبارات تفاعلية.</p></section>
+<nav class="quicknav">
+<a href="#lab">المختبر</a><a href="#atlas">الأطلس العلمي</a><a href="#encyclopedia">موسوعة الكيمياء</a><a href="#reactions">مستكشف التفاعلات</a><a href="#calculator">حاسبة جهد الخلية</a><a href="#quiz">التحدي العلمي</a>
+</nav>
+<main class="container">
+<section id="lab">
+<h2 class="section-title">⚗️ المختبر التفاعلي | خلية دانيال</h2><p class="section-sub">شاهد انتقال الإلكترونات من الزنك إلى النحاس، وراقب دور الجسر الملحي في استمرار التفاعل.</p>
+<div class="lab"><section><div class="viewer"><canvas id="scene"></canvas><div class="viewer-label">3D ELECTROCHEMISTRY LAB</div><div class="viewer-help">اسحب للتدوير • عجلة الماوس للتكبير</div></div>
+<div class="controls"><button id="startBtn">▶ تشغيل التفاعل</button><button id="pauseBtn" class="secondary" disabled>Ⅱ إيقاف</button><button id="resetBtn" class="secondary">↻ إعادة التجربة</button><button id="explainBtn" class="secondary">فسّر ما يحدث</button></div></section>
+<aside class="sidebar"><div class="panel"><h3>جهد الخلية القياسي</h3><div class="voltage">1.10 V</div><p class="small">عند الظروف القياسية.</p><p class="small">حالة التفاعل: <b id="status">جاهز</b></p><p class="small">الإلكترونات: <b id="electronStatus">متوقفة</b></p></div>
+<div class="panel"><h3>الأنود | الزنك</h3><div class="equation">Zn(s) → Zn²⁺ + 2e⁻</div><p class="small">أكسدة: يفقد الزنك إلكترونات.</p></div>
+<div class="panel"><h3>الكاثود | النحاس</h3><div class="equation">Cu²⁺ + 2e⁻ → Cu(s)</div><p class="small">اختزال: تكتسب أيونات النحاس إلكترونات.</p></div></aside></div>
+<div class="grid3"><div class="info-card"><h3>⚛️ انتقال الإلكترونات</h3><p>تنتقل الإلكترونات عبر السلك الخارجي من قطب الزنك إلى قطب النحاس.</p></div><div class="info-card"><h3>🧪 الجسر الملحي</h3><p>يسمح بانتقال الأيونات للمحافظة على التعادل الكهربائي في نصفي الخلية.</p></div><div class="info-card"><h3>⚡ تحوّل الطاقة</h3><p>تتحول الطاقة الكيميائية للتفاعل التلقائي إلى طاقة كهربائية.</p></div></div>
+<div id="explanation" class="explanation"><h3>التفسير العلمي</h3><p>يتأكسد الزنك عند الأنود ويتحول إلى أيونات Zn²⁺ مطلقًا إلكترونين. تنتقل الإلكترونات عبر الدائرة الخارجية إلى قطب النحاس.</p><p>عند الكاثود تختزل أيونات Cu²⁺ باكتساب الإلكترونات وتترسب ذرات النحاس. ويسمح الجسر الملحي بحركة الأيونات للمحافظة على التعادل الكهربائي.</p><div class="equation">Zn(s) + Cu²⁺(aq) → Zn²⁺(aq) + Cu(s)</div><p>جهد الخلية الموجب (+1.10 V) يدل على تلقائية التفاعل في الظروف القياسية. المشهد المرئي نموذج توضيحي وليس قياسًا تجريبيًا مباشرًا.</p></div>
+</section>
+
+<section class="module" id="atlas"><div class="module-head"><div><h2 class="section-title">🧭 الأطلس العلمي للعناصر</h2><p>اختر عنصرًا لعرض بياناته واستخداماته وموقعه الكيميائي.</p></div><input class="search" id="elementSearch" placeholder="ابحث بالاسم أو الرمز..."></div>
+<div class="periodic" id="periodic"></div><div class="detail" id="elementDetail">اختر عنصرًا من الأطلس لعرض بطاقته العلمية.</div></section>
+
+<section class="module" id="encyclopedia"><div class="module-head"><div><h2 class="section-title">📚 موسوعة الكيمياء</h2><p>مفاهيم أساسية مرتبطة بالخلايا الكهروكيميائية والأكسدة والاختزال.</p></div><input class="search" id="termSearch" placeholder="ابحث عن مفهوم..."></div><div class="grid3" id="termsGrid"></div></section>
+
+<section class="module" id="reactions"><div class="module-head"><div><h2 class="section-title">🧬 مستكشف التفاعلات</h2><p>اختر تفاعلًا لمشاهدة المعادلة وتحديد ما يتأكسد وما يختزل.</p></div></div>
+<div class="card"><div class="toolrow"><select class="select" id="reactionSelect"><option value="daniell">خلية دانيال</option><option value="iron">تفاعل الحديد والنحاس</option><option value="magnesium">احتراق المغنيسيوم</option><option value="neutral">تعادل حمض وقاعدة</option></select><button id="showReaction">اعرض التفاعل</button></div><div class="result" id="reactionResult">اختر تفاعلًا ثم اضغط «اعرض التفاعل».</div></div></section>
+
+<section class="module" id="calculator"><div class="module-head"><div><h2 class="section-title">⚡ حاسبة جهد الخلية</h2><p>احسب جهد الخلية باستخدام جهود الاختزال القياسية.</p></div></div>
+<div class="card"><p>القانون: جهد الخلية = جهد اختزال الكاثود − جهد اختزال الأنود.</p><div class="toolrow"><label>جهد الكاثود (V) <input class="field" id="cathode" type="number" step="0.01" value="0.34"></label><label>جهد الأنود (V) <input class="field" id="anode" type="number" step="0.01" value="-0.76"></label><button id="calculate">احسب الجهد</button></div><div class="result" id="calcResult">الناتج المتوقع لخلية دانيال: +1.10 V.</div></div></section>
+
+<section class="module" id="quiz"><div class="module-head"><div><h2 class="section-title">🏆 التحدي العلمي</h2><p>اختبر فهمك واحصل على نتيجتك بعد الإجابة عن الأسئلة.</p></div></div>
+<div class="card"><div class="toolrow"><b id="quizCount">السؤال 1 من 6</b><span id="scoreLabel" class="small">النقاط: 0</span></div><div class="progress"><span id="quizProgress"></span></div><div class="quiz-q" id="question">ما العملية التي يفقد فيها العنصر إلكترونات؟</div><div class="answers" id="answers"></div><div class="result" id="feedback">اختر إجابتك لبدء التحدي.</div><div class="controls"><button id="nextQuestion" disabled>السؤال التالي ←</button><button id="restartQuiz" class="secondary">إعادة الاختبار</button></div></div></section>
+</main>
+<footer>ElectroChem Lab | من الإلكترون إلى الطاقة • مشروع تعليمي تفاعلي</footer>
+<script type="module">
+import * as THREE from 'three';
+import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
+
+/* صوتيات مولّدة محليًا عبر Web Audio — لا تحتاج ملفات خارجية */
+let audioCtx=null, soundOn=true, masterGain=null;
+function audioReady(){if(!soundOn)return false;try{audioCtx??=new(window.AudioContext||window.webkitAudioContext)();if(audioCtx.state==='suspended')audioCtx.resume();if(!masterGain){masterGain=audioCtx.createGain();masterGain.gain.value=.22;masterGain.connect(audioCtx.destination)}return true}catch(e){return false}}
+function beep(freq=440,duration=.12,type='sine',volume=.22,slide=0){if(!audioReady())return;const t=audioCtx.currentTime,o=audioCtx.createOscillator(),g=audioCtx.createGain();o.type=type;o.frequency.setValueAtTime(freq,t);if(slide)o.frequency.exponentialRampToValueAtTime(Math.max(30,freq+slide),t+duration);g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(volume,t+.012);g.gain.exponentialRampToValueAtTime(.0001,t+duration);o.connect(g);g.connect(masterGain);o.start(t);o.stop(t+duration+.02)}
+function sound(kind){if(!soundOn)return;if(kind==='click')beep(520,.055,'sine',.10,100);if(kind==='start'){beep(330,.16,'triangle',.18,180);setTimeout(()=>beep(660,.2,'sine',.13,120),100)}if(kind==='pause')beep(260,.16,'triangle',.16,-80);if(kind==='reset'){beep(500,.12,'sine',.13,-180)}if(kind==='electron'){beep(900,.07,'sine',.055,-220)}if(kind==='oxidation'){beep(210,.24,'sawtooth',.09,160)}if(kind==='reduction'){beep(620,.22,'sine',.12,220)}if(kind==='ions'){beep(420,.18,'triangle',.08,120)}if(kind==='success'){[523,659,784].forEach((f,i)=>setTimeout(()=>beep(f,.22,'sine',.15),i*110))}if(kind==='wrong'){beep(170,.25,'triangle',.13,-55)}}
+document.getElementById('soundToggle').addEventListener('click',e=>{soundOn=!soundOn;e.currentTarget.textContent=soundOn?'🔊 الصوت: يعمل':'🔇 الصوت: مكتوم';e.currentTarget.setAttribute('aria-pressed',String(soundOn));if(soundOn){audioReady();sound('success')}});
+document.getElementById('topBtn').onclick=()=>{sound('click');window.scrollTo({top:0,behavior:'smooth'})};
+document.addEventListener('click',e=>{if(e.target.closest('button')&&e.target.id!=='soundToggle')sound('click')});
+
+/* بيانات الأطلس */
+const elements=[
+{n:1,s:'H',name:'الهيدروجين',mass:'1.008',type:'لافلز',use:'يدخل في تركيب الماء والوقود والخلايا الوقودية.'},
+{n:2,s:'He',name:'الهيليوم',mass:'4.003',type:'غاز نبيل',use:'يستخدم في التبريد العميق والبالونات العلمية.'},
+{n:3,s:'Li',name:'الليثيوم',mass:'6.94',type:'فلز قلوي',use:'مهم في صناعة البطاريات القابلة لإعادة الشحن.'},
+{n:6,s:'C',name:'الكربون',mass:'12.011',type:'لافلز',use:'أساس المركبات العضوية والمواد الحيوية.'},
+{n:7,s:'N',name:'النيتروجين',mass:'14.007',type:'لافلز',use:'يشكل معظم الهواء ويدخل في صناعة الأسمدة.'},
+{n:8,s:'O',name:'الأكسجين',mass:'15.999',type:'لافلز',use:'ضروري للتنفس ويدعم عمليات الاحتراق.'},
+{n:9,s:'F',name:'الفلور',mass:'18.998',type:'هالوجين',use:'تستخدم مركباته في تطبيقات صناعية وطب الأسنان.'},
+{n:10,s:'Ne',name:'النيون',mass:'20.180',type:'غاز نبيل',use:'يستخدم في بعض المصابيح واللافتات المضيئة.'},
+{n:11,s:'Na',name:'الصوديوم',mass:'22.990',type:'فلز قلوي',use:'أيوناته مهمة في المحاليل والأملاح.'},
+{n:12,s:'Mg',name:'المغنيسيوم',mass:'24.305',type:'فلز قلوي ترابي',use:'فلز خفيف ويحترق بلهب أبيض ساطع.'},
+{n:13,s:'Al',name:'الألومنيوم',mass:'26.982',type:'فلز',use:'يستخدم في هياكل الطائرات وعلب المشروبات.'},
+{n:14,s:'Si',name:'السيليكون',mass:'28.085',type:'شبه فلز',use:'مكوّن أساسي في أشباه الموصلات والزجاج.'},
+{n:15,s:'P',name:'الفوسفور',mass:'30.974',type:'لافلز',use:'يدخل في تركيب DNA والأسمدة.'},
+{n:16,s:'S',name:'الكبريت',mass:'32.06',type:'لافلز',use:'يستخدم في إنتاج حمض الكبريتيك.'},
+{n:17,s:'Cl',name:'الكلور',mass:'35.45',type:'هالوجين',use:'تستخدم مركباته في التعقيم وصناعة الأملاح.'},
+{n:18,s:'Ar',name:'الأرجون',mass:'39.948',type:'غاز نبيل',use:'يوفر جوًا خاملًا في اللحام والمصابيح.'},
+{n:19,s:'K',name:'البوتاسيوم',mass:'39.098',type:'فلز قلوي',use:'عنصر غذائي أساسي للنباتات والكائنات.'},
+{n:20,s:'Ca',name:'الكالسيوم',mass:'40.078',type:'فلز قلوي ترابي',use:'مهم للعظام ويدخل في تكوين الحجر الجيري.'},
+{n:26,s:'Fe',name:'الحديد',mass:'55.845',type:'فلز انتقالي',use:'يستخدم في صناعة الفولاذ والهياكل.'},
+{n:29,s:'Cu',name:'النحاس',mass:'63.546',type:'فلز انتقالي',use:'موصل جيد للكهرباء ويستخدم في الأسلاك والأقطاب.'},
+{n:30,s:'Zn',name:'الزنك',mass:'65.38',type:'فلز انتقالي',use:'يستخدم في الجلفنة ويعمل أنودًا في خلية دانيال.'},
+{n:47,s:'Ag',name:'الفضة',mass:'107.868',type:'فلز انتقالي',use:'موصل ممتاز للكهرباء ويستخدم في بعض الملامسات.'},
+{n:79,s:'Au',name:'الذهب',mass:'196.967',type:'فلز انتقالي',use:'مقاوم للتآكل ويستخدم في الإلكترونيات والحلي.'}
+];
+const periodic=document.getElementById('periodic'),detail=document.getElementById('elementDetail');
+function drawElements(filter=''){periodic.innerHTML='';elements.filter(e=>(e.name+e.s+e.n).toLowerCase().includes(filter.toLowerCase())).forEach(e=>{const b=document.createElement('button');b.className='element';b.innerHTML=`<small>${e.n}</small><b>${e.s}</b><span>${e.name}</span>`;b.onclick=()=>{detail.innerHTML=`<b style="color:var(--cyan)">${e.name} (${e.s})</b> — العدد الذري: ${e.n} • الكتلة الذرية: ${e.mass} • التصنيف: ${e.type}<br>أبرز الاستخدامات: ${e.use}`;sound('success')};periodic.appendChild(b)})}
+drawElements();document.getElementById('elementSearch').addEventListener('input',e=>drawElements(e.target.value));
+
+/* موسوعة المصطلحات */
+const terms=[
+['الأكسدة','عملية فقد الإلكترونات، ويزداد فيها عدد التأكسد.','في خلية دانيال: Zn → Zn²⁺ + 2e⁻'],
+['الاختزال','عملية اكتساب الإلكترونات، وينخفض فيها عدد التأكسد.','في خلية دانيال: Cu²⁺ + 2e⁻ → Cu'],
+['الأنود','القطب الذي تحدث عنده الأكسدة دائمًا.','في الخلية الجلفانية يكون الأنود سالبًا.'],
+['الكاثود','القطب الذي تحدث عنده عملية الاختزال دائمًا.','في الخلية الجلفانية يكون الكاثود موجبًا.'],
+['الجسر الملحي','وصلة أيونية تسمح بانتقال الأيونات بين نصفي الخلية.','يحافظ على التعادل الكهربائي ويكمل الدائرة.'],
+['جهد الاختزال','مقياس ميل النوع الكيميائي لاكتساب الإلكترونات.','كلما زادت قيمة جهد الاختزال زادت قابلية الاختزال.'],
+['العامل المؤكسد','مادة تكتسب إلكترونات وتسبب أكسدة مادة أخرى.','أيونات Cu²⁺ عامل مؤكسد في خلية دانيال.'],
+['العامل المختزل','مادة تفقد إلكترونات وتسبب اختزال مادة أخرى.','الزنك عامل مختزل في خلية دانيال.'],
+['الخلية الجلفانية','جهاز يحول الطاقة الكيميائية لتفاعل تلقائي إلى كهربائية.','خلية دانيال مثال عليها.']
+];
+const termsGrid=document.getElementById('termsGrid');
+function drawTerms(q=''){termsGrid.innerHTML='';terms.filter(t=>t.join(' ').includes(q)).forEach(t=>{const d=document.createElement('article');d.className='info-card';d.innerHTML=`<h3>${t[0]}</h3><p>${t[1]}</p><p style="color:var(--cyan)">${t[2]}</p>`;termsGrid.appendChild(d)})}
+drawTerms();document.getElementById('termSearch').addEventListener('input',e=>drawTerms(e.target.value.trim()));
+
+/* مستكشف التفاعلات */
+const reactions={
+daniell:{name:'خلية دانيال',eq:'Zn(s) + Cu²⁺(aq) → Zn²⁺(aq) + Cu(s)',ox:'الزنك يتأكسد: يفقد إلكترونين.',red:'أيون النحاس Cu²⁺ يختزل: يكتسب إلكترونين.',note:'تفاعل أكسدة واختزال تلقائي، وجهد الخلية القياسي +1.10 V.'},
+iron:{name:'إحلال الحديد محل النحاس',eq:'Fe(s) + Cu²⁺(aq) → Fe²⁺(aq) + Cu(s)',ox:'الحديد يتأكسد إلى Fe²⁺.',red:'أيون النحاس Cu²⁺ يختزل إلى نحاس فلزي.',note:'يحدث انتقال للإلكترونات من الحديد إلى أيونات النحاس.'},
+magnesium:{name:'احتراق المغنيسيوم',eq:'2Mg(s) + O₂(g) → 2MgO(s)',ox:'المغنيسيوم يتأكسد ويفقد إلكترونات.',red:'الأكسجين يختزل ويكتسب إلكترونات.',note:'يتكون أكسيد المغنيسيوم، ويصاحب التفاعل ضوء وحرارة.'},
+neutral:{name:'تعادل حمض وقاعدة',eq:'HCl(aq) + NaOH(aq) → NaCl(aq) + H₂O(l)',ox:'لا يحدث تغير في أعداد التأكسد في المعادلة الأيونية الصافية.',red:'هذا تفاعل تعادل حمض-قاعدة وليس تفاعل أكسدة واختزال.',note:'تتحد أيونات الهيدروجين والهيدروكسيد لتكوين الماء.'}
+};
+document.getElementById('showReaction').onclick=()=>{const r=reactions[document.getElementById('reactionSelect').value];document.getElementById('reactionResult').innerHTML=`<b style="color:var(--cyan)">${r.name}</b><div class="equation">${r.eq}</div><p>${r.ox}</p><p>${r.red}</p><p>${r.note}</p>`;sound('success')};
+
+/* الحاسبة */
+document.getElementById('calculate').onclick=()=>{const c=Number(document.getElementById('cathode').value),a=Number(document.getElementById('anode').value);if(!Number.isFinite(c)||!Number.isFinite(a)){document.getElementById('calcResult').textContent='أدخل قيمًا رقمية صحيحة.';sound('wrong');return}const v=c-a;document.getElementById('calcResult').innerHTML=`جهد الخلية = ${c.toFixed(2)} − (${a.toFixed(2)}) = <b style="color:${v>0?'var(--green)':v<0?'var(--red)':'var(--gold)'};direction:ltr;display:inline-block">${v>=0?'+':''}${v.toFixed(2)} V</b><br>${v>0?'الجهد موجب: التفاعل تلقائي في الاتجاه المكتوب في الظروف القياسية.':v<0?'الجهد سالب: الاتجاه المكتوب غير تلقائي في الظروف القياسية.':'الجهد يساوي صفرًا: النظام في حالة اتزان قياسي.'}`;sound(v>0?'success':'wrong')};
+
+/* اختبار بستة أسئلة */
+const questions=[
+{q:'ما العملية التي يفقد فيها العنصر إلكترونات؟',a:['الأكسدة','الاختزال','التعادل','الترسيب'],c:0,why:'الأكسدة هي فقد الإلكترونات.'},
+{q:'أين تحدث عملية الاختزال؟',a:['الأنود','الكاثود','الجسر الملحي','السلك الخارجي'],c:1,why:'الاختزال يحدث دائمًا عند الكاثود.'},
+{q:'في خلية دانيال، ما اتجاه انتقال الإلكترونات؟',a:['من النحاس إلى الزنك','من الزنك إلى النحاس','من الجسر إلى الزنك','لا تنتقل إلكترونات'],c:1,why:'الزنك يتأكسد ويطلق الإلكترونات التي تنتقل إلى النحاس.'},
+{q:'ما وظيفة الجسر الملحي؟',a:['إنتاج الإلكترونات','رفع درجة الحرارة','المحافظة على التعادل الكهربائي','إيقاف التفاعل'],c:2,why:'يسمح بحركة الأيونات للمحافظة على التعادل وإكمال الدائرة.'},
+{q:'ما قيمة جهد خلية دانيال القياسي؟',a:['0.34 V','−0.76 V','1.10 V','−1.10 V'],c:2,why:'0.34 − (−0.76) = +1.10 V.'},
+{q:'أي مادة تختزل في خلية دانيال؟',a:['Zn','Cu²⁺','Zn²⁺','السلك النحاسي'],c:1,why:'أيونات النحاس تكتسب إلكترونات وتتحول إلى نحاس صلب.'}
+];
+let qi=0,score=0,answered=false;
+const questionEl=document.getElementById('question'),answersEl=document.getElementById('answers'),feedback=document.getElementById('feedback'),nextBtn=document.getElementById('nextQuestion');
+function renderQuestion(){answered=false;const q=questions[qi];document.getElementById('quizCount').textContent=`السؤال ${qi+1} من ${questions.length}`;document.getElementById('scoreLabel').textContent=`النقاط: ${score}`;document.getElementById('quizProgress').style.width=`${qi/questions.length*100}%`;questionEl.textContent=q.q;answersEl.innerHTML='';q.a.forEach((a,i)=>{const b=document.createElement('button');b.textContent=a;b.onclick=()=>choose(i,b);answersEl.appendChild(b)});feedback.textContent='اختر إجابتك.';nextBtn.disabled=true;nextBtn.textContent=qi===questions.length-1?'عرض النتيجة':'السؤال التالي ←'}
+function choose(i,btn){if(answered)return;answered=true;const q=questions[qi],buttons=[...answersEl.children];buttons.forEach((b,j)=>{b.disabled=true;if(j===q.c)b.classList.add('correct')});if(i===q.c){score++;feedback.innerHTML=`<b style="color:var(--green)">إجابة صحيحة! ممتاز.</b> ${q.why}`;sound('success')}else{btn.classList.add('wrong');feedback.innerHTML=`<b style="color:var(--red)">ليست الإجابة الصحيحة.</b> ${q.why}`;sound('wrong')}document.getElementById('scoreLabel').textContent=`النقاط: ${score}`;document.getElementById('quizProgress').style.width=`${(qi+1)/questions.length*100}%`;nextBtn.disabled=false}
+nextBtn.onclick=()=>{if(!answered)return;if(qi<questions.length-1){qi++;renderQuestion()}else{questionEl.textContent=`انتهى التحدي! نتيجتك ${score} من ${questions.length}`;answersEl.innerHTML='';feedback.textContent=score===6?'أداء رائع! أتقنت المفاهيم الأساسية.':score>=4?'أحسنت! راجع المفاهيم التي أخطأت فيها لتتقنها.':'واصل التدريب، فالممارسة تصنع الفهم.';nextBtn.disabled=true;nextBtn.textContent='اكتمل الاختبار';sound('success')}};document.getElementById('restartQuiz').onclick=()=>{qi=0;score=0;renderQuestion();sound('reset')};renderQuestion();
+
+/* المشهد ثلاثي الأبعاد */
+const canvas=document.getElementById('scene'),scene=new THREE.Scene();scene.background=new THREE.Color('#091625');
+const camera=new THREE.PerspectiveCamera(45,canvas.clientWidth/canvas.clientHeight,.1,100);camera.position.set(8,6,10);
+const renderer=new THREE.WebGLRenderer({canvas,antialias:true,alpha:false});renderer.setPixelRatio(Math.min(devicePixelRatio,2));renderer.setSize(canvas.clientWidth,canvas.clientHeight);
+const orbit=new OrbitControls(camera,renderer.domElement);orbit.enableDamping=true;orbit.target.set(0,1.5,0);
+scene.add(new THREE.AmbientLight(0xffffff,1.5));const light=new THREE.DirectionalLight(0xffffff,2.5);light.position.set(5,10,7);scene.add(light);
+function mat(color,metalness=.2,roughness=.35){return new THREE.MeshStandardMaterial({color,metalness,roughness})}
+function cyl(rt,rb,h,m,x,y,z){const o=new THREE.Mesh(new THREE.CylinderGeometry(rt,rb,h,48),m);o.position.set(x,y,z);scene.add(o);return o}
+const floor=new THREE.Mesh(new THREE.PlaneGeometry(30,30),mat('#10263a'));floor.rotation.x=-Math.PI/2;floor.position.y=-.1;scene.add(floor);
+function beaker(x,color){const glass=new THREE.Mesh(new THREE.CylinderGeometry(1,1,2.2,48,1,true),new THREE.MeshStandardMaterial({color:'#9bcde4',transparent:true,opacity:.24,side:THREE.DoubleSide}));glass.position.set(x,1.1,0);scene.add(glass);cyl(.98,.98,.12,mat('#8db7ca'),x,.05,0);cyl(.94,.94,1.55,new THREE.MeshStandardMaterial({color,transparent:true,opacity:.48}),x,.88,0);const rim=new THREE.Mesh(new THREE.TorusGeometry(1,.04,12,64),mat('#c1dce9'));rim.rotation.x=Math.PI/2;rim.position.set(x,2.2,0);scene.add(rim)}
+beaker(-2.3,'#c79b42');beaker(2.3,'#2387bc');cyl(.13,.13,2.4,mat('#d6a34b',.9,.2),-2.3,2.9,0);cyl(.13,.13,2.4,mat('#ce7950',.9,.2),2.3,2.9,0);
+const bridge=new THREE.CatmullRomCurve3([new THREE.Vector3(-2.3,3.7,0),new THREE.Vector3(-2.3,4.5,0),new THREE.Vector3(-1.4,4.8,0),new THREE.Vector3(0,4.8,0),new THREE.Vector3(1.4,4.8,0),new THREE.Vector3(2.3,4.5,0),new THREE.Vector3(2.3,3.7,0)]);
+scene.add(new THREE.Mesh(new THREE.TubeGeometry(bridge,80,.11,16,false),mat('#9bd5ed')));
+const wire=new THREE.CatmullRomCurve3([new THREE.Vector3(-2.3,4.1,0),new THREE.Vector3(-2.3,5.5,0),new THREE.Vector3(-1.3,5.8,0),new THREE.Vector3(0,5.8,0),new THREE.Vector3(1.3,5.8,0),new THREE.Vector3(2.3,5.5,0),new THREE.Vector3(2.3,4.1,0)]);
+scene.add(new THREE.Mesh(new THREE.TubeGeometry(wire,80,.045,10,false),mat('#7e9aaf',.8,.25)));
+function label(txt,x,y,color){const c=document.createElement('canvas');c.width=512;c.height=128;const ctx=c.getContext('2d');ctx.fillStyle=color;ctx.font='bold 48px Arial';ctx.textAlign='center';ctx.fillText(txt,256,80);const tx=new THREE.CanvasTexture(c),sp=new THREE.Sprite(new THREE.SpriteMaterial({map:tx,transparent:true}));sp.position.set(x,y,0);sp.scale.set(2.5,.65,1);scene.add(sp)}
+label('ZINC | Zn',-2.3,4.6,'#e8bb65');label('COPPER | Cu',2.3,4.6,'#f1a47c');
+const electrons=[];const eMat=new THREE.MeshBasicMaterial({color:'#38bdf8'});for(let i=0;i<12;i++){const p=new THREE.Mesh(new THREE.SphereGeometry(.075,16,16),eMat);p.position.copy(wire.getPoint(i/12));scene.add(p);electrons.push(p)}
+const ions=[];for(let i=0;i<24;i++){const side=i%2===0?-2.3:2.3,p=new THREE.Mesh(new THREE.SphereGeometry(.055,12,12),new THREE.MeshBasicMaterial({color:i%2===0?'#4ade80':'#fbbf24'}));p.position.set(side+(Math.random()-.5)*1.3,.3+Math.random()*1.5,(Math.random()-.5)*1.3);scene.add(p);ions.push(p)}
+let running=false,progress=0,lastTime=0,lastElectronSound=0,events={ox:false,red:false,ions:false,done:false};
+const start=document.getElementById('startBtn'),pause=document.getElementById('pauseBtn'),reset=document.getElementById('resetBtn');
+function updateUI(){document.getElementById('status').textContent=progress>=1?'اكتمل التفاعل':running?'يعمل':'متوقف';document.getElementById('electronStatus').textContent=running?'تتحرك':'متوقفة';start.disabled=running||progress>=1;pause.disabled=!running}
+start.onclick=()=>{if(progress>=1)progress=0;running=true;audioReady();sound('start');updateUI()};
+pause.onclick=()=>{running=false;sound('pause');updateUI()};
+reset.onclick=()=>{running=false;progress=0;events={ox:false,red:false,ions:false,done:false};electrons.forEach((p,i)=>p.position.copy(wire.getPoint(i/electrons.length)));ions.forEach((p,i)=>p.position.y=.3+(i%12)*.1);sound('reset');updateUI()};
+document.getElementById('explainBtn').onclick=()=>{document.getElementById('explanation').classList.toggle('show');sound('click')};
+function animate(time){requestAnimationFrame(animate);const delta=Math.min((time-lastTime)/1000,.05);lastTime=time;
+if(running){progress=Math.min(1,progress+delta*.12);electrons.forEach((p,i)=>p.position.copy(wire.getPoint((progress+i/electrons.length)%1)));ions.forEach((p,i)=>p.position.y+=Math.sin(time*.002+i)*delta*.08);
+if(progress>.04&&!events.ox){events.ox=true;sound('oxidation')}
+if(time-lastElectronSound>850){lastElectronSound=time;sound('electron')}
+if(progress>.28&&!events.ions){events.ions=true;sound('ions')}
+if(progress>.56&&!events.red){events.red=true;sound('reduction')}
+if(progress>=1){running=false;if(!events.done){events.done=true;sound('success')}updateUI()}
+}
+orbit.update();renderer.render(scene,camera)}
+requestAnimationFrame(animate);
+const ro=new ResizeObserver(()=>{const w=canvas.clientWidth,h=canvas.clientHeight;if(!w||!h)return;camera.aspect=w/h;camera.updateProjectionMatrix();renderer.setSize(w,h)});ro.observe(canvas);updateUI();
+</script>
+</body></html>
