@@ -54,10 +54,7 @@ header {
   direction:ltr;
 }
 
-header span {
-  color:var(--muted);
-  font-size:13px;
-}
+header span {color:var(--muted);font-size:13px}
 
 .hero {
   text-align:center;
@@ -65,11 +62,7 @@ header span {
   background:radial-gradient(ellipse at top,#153958,transparent 70%);
 }
 
-.hero h1 {
-  font-size:clamp(34px,6vw,65px);
-  margin:0;
-}
-
+.hero h1 {font-size:clamp(34px,6vw,65px);margin:0}
 .hero h1 span {color:var(--blue)}
 
 .hero p {
@@ -85,10 +78,7 @@ header span {
   padding:25px 0 55px;
 }
 
-.heading {
-  font-size:23px;
-  margin:20px 0;
-}
+.heading {font-size:23px;margin:20px 0}
 
 .lab {
   display:grid;
@@ -105,11 +95,7 @@ header span {
   background:radial-gradient(ellipse at center,#193c59,#091625 75%);
 }
 
-#scene {
-  width:100%;
-  height:100%;
-  display:block;
-}
+#scene {width:100%;height:100%;display:block}
 
 .viewer-label {
   position:absolute;
@@ -135,11 +121,7 @@ header span {
   pointer-events:none;
 }
 
-.sidebar {
-  display:flex;
-  flex-direction:column;
-  gap:13px;
-}
+.sidebar {display:flex;flex-direction:column;gap:13px}
 
 .panel {
   background:var(--panel);
@@ -148,10 +130,7 @@ header span {
   padding:17px;
 }
 
-.panel h3 {
-  margin:0 0 12px;
-  font-size:16px;
-}
+.panel h3 {margin:0 0 12px;font-size:16px}
 
 .voltage {
   font-size:40px;
@@ -197,21 +176,14 @@ button {
   transition:.2s;
 }
 
-button:hover {
-  transform:translateY(-2px);
-  filter:brightness(1.12);
-}
+button:hover {transform:translateY(-2px);filter:brightness(1.12)}
 
 button.secondary {
   background:transparent;
   color:var(--blue);
 }
 
-button:disabled {
-  opacity:.45;
-  cursor:not-allowed;
-  transform:none;
-}
+button:disabled {opacity:.45;cursor:not-allowed;transform:none}
 
 .sound-button {
   position:fixed;
@@ -225,6 +197,24 @@ button:disabled {
   padding:11px 17px;
   box-shadow:0 0 20px #38bdf833;
 }
+
+.sound-panel {
+  position:fixed;
+  bottom:75px;
+  left:20px;
+  z-index:100;
+  width:220px;
+  padding:15px;
+  background:#102137;
+  border:1px solid var(--border);
+  border-radius:13px;
+  display:none;
+}
+
+.sound-panel.show {display:block}
+
+.sound-panel label {font-size:12px;color:var(--muted)}
+.sound-panel input {width:100%;margin-top:10px;accent-color:#38bdf8}
 
 .info-grid {
   display:grid;
@@ -240,10 +230,7 @@ button:disabled {
   padding:18px;
 }
 
-.info-card h3 {
-  font-size:15px;
-  margin:0 0 8px;
-}
+.info-card h3 {font-size:15px;margin:0 0 8px}
 
 .info-card p {
   font-size:13px;
@@ -277,7 +264,6 @@ footer {
   .lab {grid-template-columns:1fr}
   .viewer {height:390px}
   .info-grid {grid-template-columns:1fr}
-  header {gap:10px;flex-wrap:wrap}
 }
 </style>
 </head>
@@ -302,42 +288,43 @@ footer {
 <h2 class="heading">المختبر التفاعلي | خلية دانيال</h2>
 
 <div class="lab">
-  <section>
-    <div class="viewer">
-      <canvas id="scene"></canvas>
-      <div class="viewer-label">3D ELECTROCHEMISTRY LAB</div>
-      <div class="viewer-help">اسحب بالماوس للتدوير • عجلة الماوس للتكبير</div>
-    </div>
+<section>
+  <div class="viewer">
+    <canvas id="scene"></canvas>
+    <div class="viewer-label">3D ELECTROCHEMISTRY LAB</div>
+    <div class="viewer-help">اسحب بالماوس للتدوير • عجلة الماوس للتكبير</div>
+  </div>
 
-    <div class="controls">
-      <button id="startBtn">▶ تشغيل التفاعل</button>
-      <button id="pauseBtn" class="secondary" disabled>Ⅱ إيقاف</button>
-      <button id="resetBtn" class="secondary">↻ إعادة التجربة</button>
-      <button id="explainBtn" class="secondary">فسّر ما يحدث</button>
-    </div>
-  </section>
+  <div class="controls">
+    <button id="startBtn">▶ تشغيل التفاعل</button>
+    <button id="pauseBtn" class="secondary" disabled>Ⅱ إيقاف</button>
+    <button id="resetBtn" class="secondary">↻ إعادة التجربة</button>
+    <button id="explainBtn" class="secondary">فسّر ما يحدث</button>
+  </div>
+</section>
 
-  <aside class="sidebar">
-    <div class="panel">
-      <h3>جهد الخلية القياسي</h3>
-      <div class="voltage">1.10 V</div>
-      <p class="small">القيمة النظرية عند 25°C وتراكيز قياسية.</p>
-      <p class="small">حالة التفاعل: <strong id="status">جاهز</strong></p>
-      <p class="small">حركة الإلكترونات: <strong id="electronStatus">متوقفة</strong></p>
-    </div>
+<aside class="sidebar">
+  <div class="panel">
+    <h3>جهد الخلية القياسي</h3>
+    <div class="voltage">1.10 V</div>
+    <p class="small">القيمة النظرية عند 25°C وتراكيز قياسية.</p>
+    <p class="small">حالة التفاعل: <strong id="status">جاهز</strong></p>
+    <p class="small">حركة الإلكترونات: <strong id="electronStatus">متوقفة</strong></p>
+    <p class="small">مرحلة التفاعل: <strong id="stage">في الانتظار</strong></p>
+  </div>
 
-    <div class="panel">
-      <h3>الأنود | الزنك</h3>
-      <div class="equation">Zn → Zn²⁺ + 2e⁻</div>
-      <p class="small">تحدث الأكسدة ويفقد الزنك إلكترونين.</p>
-    </div>
+  <div class="panel">
+    <h3>الأنود | الزنك</h3>
+    <div class="equation">Zn → Zn²⁺ + 2e⁻</div>
+    <p class="small">تحدث الأكسدة ويفقد الزنك إلكترونين.</p>
+  </div>
 
-    <div class="panel">
-      <h3>الكاثود | النحاس</h3>
-      <div class="equation">Cu²⁺ + 2e⁻ → Cu</div>
-      <p class="small">تحدث عملية الاختزال وتترسب ذرات النحاس.</p>
-    </div>
-  </aside>
+  <div class="panel">
+    <h3>الكاثود | النحاس</h3>
+    <div class="equation">Cu²⁺ + 2e⁻ → Cu</div>
+    <p class="small">تحدث عملية الاختزال وتترسب ذرات النحاس.</p>
+  </div>
+</aside>
 </div>
 
 <div class="info-grid">
@@ -359,34 +346,27 @@ footer {
 
 <section id="explanation" class="explanation">
   <h3>التفسير العلمي</h3>
-
   <p>
     يتأكسد الزنك عند الأنود، فيتحول إلى أيونات Zn²⁺
     ويطلق إلكترونين ينتقلان عبر السلك إلى قطب النحاس.
   </p>
-
   <p>
     عند الكاثود تكتسب أيونات النحاس Cu²⁺ الإلكترونات
     وتتحول إلى ذرات نحاس صلب تترسب على سطح القطب.
   </p>
-
   <p>
     ينتقل الأنيون في الجسر الملحي نحو حجرة الزنك،
     بينما ينتقل الكاتيون نحو حجرة النحاس للمحافظة على التعادل الكهربائي.
   </p>
-
   <div class="equation">
     Zn(s) + Cu²⁺(aq) → Zn²⁺(aq) + Cu(s)
   </div>
-
   <h3>سبب تلقائية التفاعل</h3>
   <p>
     جهد الخلية القياسي موجب (+1.10 V)، ولذلك تكون
     طاقة غيبس الحرة القياسية سالبة.
   </p>
-
   <div class="equation">ΔG° = −nFE°cell</div>
-
   <p class="small">
     المشهد المرئي نموذج توضيحي، ولا يمثل قياسًا تجريبيًا مباشرًا
     لحركة الأيونات أو تغير كتلة الأقطاب.
@@ -404,27 +384,29 @@ footer {
 
 </main>
 
-<footer>
-  ElectroChem Lab | من الإلكترون إلى الطاقة
-</footer>
+<footer>ElectroChem Lab | من الإلكترون إلى الطاقة</footer>
 
 <button class="sound-button" id="soundToggle">🔊 الصوت: تشغيل</button>
+
+<div class="sound-panel" id="soundPanel">
+  <label for="volume">مستوى المؤثرات الصوتية</label>
+  <input id="volume" type="range" min="0" max="100" value="65">
+  <p class="small" id="volumeLabel">65%</p>
+</div>
 
 <script type="module">
 import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 
-/* =========================
-   نظام المؤثرات الصوتية
-========================= */
+/* ===================================
+   1. نظام الصوت
+=================================== */
 
 let audioContext = null;
 let soundEnabled = true;
-let lastElectronSound = 0;
-let lastIonSound = 0;
-let reactionSoundPlayed = false;
+let masterVolume = 0.65;
 
-function getAudio() {
+function initAudio() {
   if (!audioContext) {
     audioContext = new (window.AudioContext || window.webkitAudioContext)();
   }
@@ -436,82 +418,124 @@ function getAudio() {
   return audioContext;
 }
 
-function playTone(freq, duration, type='sine', volume=.025, delay=0) {
+function tone(freq, duration, type='sine', volume=0.08, delay=0, endFreq=null) {
   if (!soundEnabled) return;
 
-  const ctx = getAudio();
-  const oscillator = ctx.createOscillator();
+  const ctx = initAudio();
+  const osc = ctx.createOscillator();
   const gain = ctx.createGain();
-  const startTime = ctx.currentTime + delay;
+  const start = ctx.currentTime + delay;
 
-  oscillator.type = type;
-  oscillator.frequency.setValueAtTime(freq, startTime);
+  osc.type = type;
+  osc.frequency.setValueAtTime(freq, start);
 
-  gain.gain.setValueAtTime(.001, startTime);
-  gain.gain.exponentialRampToValueAtTime(volume, startTime + .025);
-  gain.gain.exponentialRampToValueAtTime(.001, startTime + duration);
+  if (endFreq) {
+    osc.frequency.exponentialRampToValueAtTime(endFreq, start + duration);
+  }
 
-  oscillator.connect(gain);
+  const peak = Math.max(0.0001, volume * masterVolume);
+
+  gain.gain.setValueAtTime(0.0001, start);
+  gain.gain.exponentialRampToValueAtTime(peak, start + 0.025);
+  gain.gain.exponentialRampToValueAtTime(0.0001, start + duration);
+
+  osc.connect(gain);
   gain.connect(ctx.destination);
 
-  oscillator.start(startTime);
-  oscillator.stop(startTime + duration + .04);
+  osc.start(start);
+  osc.stop(start + duration + 0.04);
+}
+
+function noise(duration=0.25, volume=0.035) {
+  if (!soundEnabled) return;
+
+  const ctx = initAudio();
+  const length = Math.floor(ctx.sampleRate * duration);
+  const buffer = ctx.createBuffer(1,length,ctx.sampleRate);
+  const data = buffer.getChannelData(0);
+
+  for (let i=0;i<length;i++) {
+    data[i] = (Math.random()*2-1) * Math.pow(1-i/length,2);
+  }
+
+  const source = ctx.createBufferSource();
+  const filter = ctx.createBiquadFilter();
+  const gain = ctx.createGain();
+
+  source.buffer = buffer;
+  filter.type = 'lowpass';
+  filter.frequency.value = 1400;
+
+  gain.gain.value = volume * masterVolume;
+
+  source.connect(filter);
+  filter.connect(gain);
+  gain.connect(ctx.destination);
+
+  source.start();
 }
 
 const Sound = {
   start() {
-    playTone(260,.18,'sine',.035);
-    playTone(520,.3,'sine',.03,.12);
-    playTone(780,.4,'triangle',.025,.25);
+    tone(180,.28,'sine',.12,0,350);
+    tone(420,.3,'triangle',.09,.16,700);
+    tone(850,.25,'sine',.07,.35);
   },
 
   pause() {
-    playTone(440,.16,'sine',.025);
-    playTone(330,.22,'sine',.02,.12);
+    tone(600,.16,'sine',.08);
+    tone(360,.25,'sine',.07,.13);
   },
 
   reset() {
-    playTone(520,.16,'sine',.025);
-    playTone(390,.2,'sine',.02,.12);
+    tone(650,.15,'sine',.07);
+    tone(420,.2,'sine',.08,.12);
+    tone(240,.3,'sine',.07,.25);
   },
 
   electron() {
-    playTone(1150,.08,'sine',.012);
-    playTone(1450,.1,'sine',.009,.07);
+    tone(1250,.09,'sine',.065,0,850);
+    tone(1550,.08,'triangle',.035,.08,1100);
   },
 
   oxidation() {
-    playTone(180,.3,'triangle',.025);
-    playTone(280,.28,'sine',.02,.15);
-    playTone(420,.3,'sine',.015,.3);
+    tone(160,.4,'triangle',.12,0,95);
+    noise(.3,.045);
+    tone(330,.3,'sine',.07,.25);
   },
 
   reduction() {
-    playTone(620,.22,'sine',.02);
-    playTone(820,.3,'triangle',.02,.13);
-    playTone(1050,.4,'sine',.018,.25);
+    tone(520,.22,'sine',.07);
+    tone(760,.28,'triangle',.08,.14);
+    tone(1050,.38,'sine',.075,.28);
   },
 
   ions() {
-    playTone(420,.2,'sine',.012);
-    playTone(510,.25,'sine',.01,.12);
+    tone(390,.24,'sine',.045,0,520);
+    tone(560,.22,'sine',.045,.2,420);
+    tone(680,.18,'triangle',.035,.4);
   },
 
   complete() {
-    playTone(523,.3,'sine',.03);
-    playTone(659,.3,'sine',.03,.18);
-    playTone(784,.4,'sine',.03,.36);
-    playTone(1046,.65,'triangle',.025,.54);
+    tone(523,.35,'sine',.10);
+    tone(659,.35,'sine',.10,.18);
+    tone(784,.4,'sine',.10,.36);
+    tone(1046,.65,'triangle',.10,.55);
   },
 
   click() {
-    playTone(700,.07,'sine',.015);
+    tone(750,.08,'sine',.06);
   }
 };
 
 const soundToggle = document.getElementById('soundToggle');
+const soundPanel = document.getElementById('soundPanel');
+const volumeSlider = document.getElementById('volume');
 
 soundToggle.addEventListener('click', () => {
+  soundPanel.classList.toggle('show');
+  initAudio();
+
   soundEnabled = !soundEnabled;
 
   soundToggle.textContent = soundEnabled
@@ -521,16 +545,22 @@ soundToggle.addEventListener('click', () => {
   if (soundEnabled) Sound.click();
 });
 
-/* =========================
-   إعداد المشهد ثلاثي الأبعاد
-========================= */
+volumeSlider.addEventListener('input', () => {
+  masterVolume = Number(volumeSlider.value) / 100;
+  document.getElementById('volumeLabel').textContent =
+    volumeSlider.value + '%';
+});
+
+/* ===================================
+   2. المشهد ثلاثي الأبعاد
+=================================== */
 
 const canvas = document.getElementById('scene');
 const scene = new THREE.Scene();
 scene.background = new THREE.Color('#091625');
 
 const camera = new THREE.PerspectiveCamera(
-  45, canvas.clientWidth / canvas.clientHeight, .1, 100
+  45, canvas.clientWidth/canvas.clientHeight, .1, 100
 );
 
 camera.position.set(8,6,10);
@@ -564,13 +594,10 @@ function cylinder(rt,rb,h,mat,x,y,z) {
     new THREE.CylinderGeometry(rt,rb,h,48),
     mat
   );
-
   mesh.position.set(x,y,z);
   scene.add(mesh);
   return mesh;
 }
-
-/* الأرضية */
 
 const floor = new THREE.Mesh(
   new THREE.PlaneGeometry(30,30),
@@ -580,8 +607,6 @@ const floor = new THREE.Mesh(
 floor.rotation.x = -Math.PI/2;
 floor.position.y = -.1;
 scene.add(floor);
-
-/* الكؤوس الزجاجية */
 
 function makeBeaker(x,color) {
   const glass = new THREE.Mesh(
@@ -624,8 +649,6 @@ function makeBeaker(x,color) {
 makeBeaker(-2.3,'#c79b42');
 makeBeaker(2.3,'#2387bc');
 
-/* الأقطاب */
-
 const zinc = cylinder(
   .13,.13,2.4,material('#d6a34b',.9,.2),-2.3,2.9,0
 );
@@ -633,8 +656,6 @@ const zinc = cylinder(
 const copper = cylinder(
   .13,.13,2.4,material('#ce7950',.9,.2),2.3,2.9,0
 );
-
-/* الجسر الملحي */
 
 const bridgeCurve = new THREE.CatmullRomCurve3([
   new THREE.Vector3(-2.3,3.7,0),
@@ -651,8 +672,6 @@ scene.add(new THREE.Mesh(
   material('#9bd5ed')
 ));
 
-/* السلك الخارجي */
-
 const wireCurve = new THREE.CatmullRomCurve3([
   new THREE.Vector3(-2.3,4.1,0),
   new THREE.Vector3(-2.3,5.5,0),
@@ -667,8 +686,6 @@ scene.add(new THREE.Mesh(
   new THREE.TubeGeometry(wireCurve,80,.045,10,false),
   material('#7e9aaf',.8,.25)
 ));
-
-/* التسميات */
 
 function label(text,x,y,color) {
   const c = document.createElement('canvas');
@@ -694,23 +711,22 @@ function label(text,x,y,color) {
 label('ZINC | Zn',-2.3,4.6,'#e8bb65');
 label('COPPER | Cu',2.3,4.6,'#f1a47c');
 
-/* الإلكترونات */
+/* ===================================
+   3. الإلكترونات والأيونات
+=================================== */
 
 const electrons = [];
-const electronMat = new THREE.MeshBasicMaterial({color:'#38bdf8'});
 
 for(let i=0;i<12;i++) {
   const p = new THREE.Mesh(
     new THREE.SphereGeometry(.075,16,16),
-    electronMat
+    new THREE.MeshBasicMaterial({color:'#38bdf8'})
   );
 
   p.position.copy(wireCurve.getPoint(i/12));
   scene.add(p);
   electrons.push(p);
 }
-
-/* الأيونات التوضيحية */
 
 const ions = [];
 
@@ -734,53 +750,66 @@ for(let i=0;i<24;i++) {
   ions.push(p);
 }
 
-/* =========================
-   التحكم في التجربة
-========================= */
+/* ===================================
+   4. إدارة التفاعل والأحداث الصوتية
+=================================== */
 
 let running = false;
 let progress = 0;
 let lastTime = 0;
+let electronSoundTime = 0;
+let ionSoundTime = 0;
+
+let oxidationPlayed = false;
+let reductionPlayed = false;
+let ionSoundPlayed = false;
+let completed = false;
 
 const start = document.getElementById('startBtn');
 const pause = document.getElementById('pauseBtn');
 const reset = document.getElementById('resetBtn');
 
+const statusText = document.getElementById('status');
+const electronStatus = document.getElementById('electronStatus');
+const stageText = document.getElementById('stage');
+
 function updateUI() {
-  document.getElementById('status').textContent =
-    running ? 'يعمل' : (progress >= 1 ? 'اكتمل' : 'متوقف');
+  statusText.textContent =
+    completed ? 'اكتمل التفاعل' : running ? 'يعمل' : progress > 0 ? 'متوقف مؤقتًا' : 'جاهز';
 
-  document.getElementById('electronStatus').textContent =
-    running ? 'تتحرك' : 'متوقفة';
+  electronStatus.textContent = running ? 'تتحرك' : 'متوقفة';
 
-  start.disabled = running || progress >= 1;
+  start.disabled = running || completed;
   pause.disabled = !running;
+
+  if(completed) {
+    stageText.textContent = 'اكتمل التفاعل';
+  } else if(progress >= .5) {
+    stageText.textContent = 'الاختزال';
+  } else if(progress > 0) {
+    stageText.textContent = 'الأكسدة وانتقال الإلكترونات';
+  } else {
+    stageText.textContent = 'في الانتظار';
+  }
 }
 
 start.addEventListener('click',() => {
-  if (progress >= 1) return;
+  if(running || completed) return;
 
-  getAudio();
+  initAudio();
   running = true;
-  updateUI();
 
-  if (!reactionSoundPlayed) {
+  if(progress === 0) {
     Sound.start();
-
-    setTimeout(() => {
-      if (soundEnabled) Sound.oxidation();
-    },500);
-
-    setTimeout(() => {
-      if (soundEnabled) Sound.reduction();
-    },1100);
-
-    reactionSoundPlayed = true;
+  } else {
+    Sound.click();
   }
+
+  updateUI();
 });
 
 pause.addEventListener('click',() => {
-  if (!running) return;
+  if(!running) return;
 
   running = false;
   Sound.pause();
@@ -790,12 +819,14 @@ pause.addEventListener('click',() => {
 reset.addEventListener('click',() => {
   running = false;
   progress = 0;
-  reactionSoundPlayed = false;
-  lastElectronSound = 0;
-  lastIonSound = 0;
 
-  Sound.reset();
-  updateUI();
+  oxidationPlayed = false;
+  reductionPlayed = false;
+  ionSoundPlayed = false;
+  completed = false;
+
+  electronSoundTime = 0;
+  ionSoundTime = 0;
 
   electrons.forEach((p,i) => {
     p.position.copy(wireCurve.getPoint(i/electrons.length));
@@ -804,6 +835,9 @@ reset.addEventListener('click',() => {
   ions.forEach((p,i) => {
     p.position.y = .3+(i%12)*.1;
   });
+
+  Sound.reset();
+  updateUI();
 });
 
 document.getElementById('explainBtn').addEventListener('click',() => {
@@ -811,9 +845,9 @@ document.getElementById('explainBtn').addEventListener('click',() => {
   Sound.click();
 });
 
-/* =========================
-   الحركة والتزامن الصوتي
-========================= */
+/* ===================================
+   5. محرك المحاكاة والتزامن الصوتي
+=================================== */
 
 function animate(time) {
   requestAnimationFrame(animate);
@@ -822,7 +856,7 @@ function animate(time) {
   lastTime = time;
 
   if(running) {
-    progress += delta*.055;
+    progress += delta*.12;
 
     electrons.forEach((p,i) => {
       const t = (progress+i/electrons.length)%1;
@@ -833,28 +867,43 @@ function animate(time) {
       p.position.y += Math.sin(time*.002+i)*delta*.08;
     });
 
-    // نبضات صوتية متزامنة مع حركة الإلكترونات
-    if(time-lastElectronSound > 1100) {
+    // بداية الأكسدة
+    if(progress >= .04 && !oxidationPlayed) {
+      Sound.oxidation();
+      oxidationPlayed = true;
+    }
+
+    // صوت مرور الإلكترونات
+    if(time-electronSoundTime > 1000) {
       Sound.electron();
-      lastElectronSound = time;
+      electronSoundTime = time;
     }
 
-    // صوت خافت لحركة الأيونات
-    if(time-lastIonSound > 4200) {
+    // حركة الأيونات في الجسر الملحي
+    if(progress >= .25 && !ionSoundPlayed) {
       Sound.ions();
-      lastIonSound = time;
+      ionSoundPlayed = true;
     }
 
-    // اكتمال الدورة التعليمية
+    if(progress >= .3 && time-ionSoundTime > 3500) {
+      Sound.ions();
+      ionSoundTime = time;
+    }
+
+    // بداية الاختزال
+    if(progress >= .5 && !reductionPlayed) {
+      Sound.reduction();
+      reductionPlayed = true;
+    }
+
+    // اكتمال التجربة
     if(progress >= 1) {
       progress = 1;
       running = false;
+      completed = true;
+
       Sound.complete();
       updateUI();
-
-      electrons.forEach((p,i) => {
-        p.position.copy(wireCurve.getPoint(i/electrons.length));
-      });
     }
   }
 
@@ -864,7 +913,9 @@ function animate(time) {
 
 requestAnimationFrame(animate);
 
-/* تغيير حجم المشهد */
+/* ===================================
+   6. تغيير حجم العرض
+=================================== */
 
 const resizeObserver = new ResizeObserver(() => {
   const w = canvas.clientWidth;
@@ -879,27 +930,8 @@ const resizeObserver = new ResizeObserver(() => {
 
 resizeObserver.observe(canvas);
 
+updateUI();
+
 </script>
-
 </body>
-  
-<button onclick="
-const ctx = new (window.AudioContext || window.webkitAudioContext)();
-ctx.resume().then(() => {
-  [440, 660, 880, 1100].forEach((f, i) => {
-    const osc = ctx.createOscillator();
-    const gain = ctx.createGain();
-    osc.frequency.value = f;
-    osc.type = 'sawtooth';
-    gain.gain.value = 0.12;
-    osc.connect(gain);
-    gain.connect(ctx.destination);
-    osc.start(ctx.currentTime + i * 0.25);
-    osc.stop(ctx.currentTime + i * 0.25 + 0.18);
-  });
-});
-">
-🔊 اختبار المؤثرات الصوتية
-</button>
-
 </html>
