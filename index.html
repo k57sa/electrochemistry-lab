@@ -882,4 +882,24 @@ resizeObserver.observe(canvas);
 </script>
 
 </body>
+  
+<button onclick="
+const ctx = new (window.AudioContext || window.webkitAudioContext)();
+ctx.resume().then(() => {
+  [440, 660, 880, 1100].forEach((f, i) => {
+    const osc = ctx.createOscillator();
+    const gain = ctx.createGain();
+    osc.frequency.value = f;
+    osc.type = 'sawtooth';
+    gain.gain.value = 0.12;
+    osc.connect(gain);
+    gain.connect(ctx.destination);
+    osc.start(ctx.currentTime + i * 0.25);
+    osc.stop(ctx.currentTime + i * 0.25 + 0.18);
+  });
+});
+">
+🔊 اختبار المؤثرات الصوتية
+</button>
+
 </html>
