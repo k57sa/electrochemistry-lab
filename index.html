@@ -4,7 +4,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>ElectroChem Lab | المختبر الكهروكيميائي</title>
+<title>ElectroChem Lab | من الإلكترون إلى الطاقة</title>
 
 <script type="importmap">
 {
@@ -21,7 +21,6 @@
 :root {
   --bg:#07111f;
   --panel:#102137;
-  --panel2:#142a42;
   --blue:#38bdf8;
   --cyan:#67e8f9;
   --green:#4ade80;
@@ -30,7 +29,7 @@
   --border:#29435d;
 }
 
-* { box-sizing:border-box; }
+* {box-sizing:border-box}
 
 body {
   margin:0;
@@ -50,60 +49,59 @@ header {
 
 .logo {
   color:var(--blue);
-  font-size:21px;
+  font-size:22px;
   font-weight:800;
   direction:ltr;
 }
 
-.header-tag {
+header span {
   color:var(--muted);
   font-size:13px;
 }
 
 .hero {
   text-align:center;
-  padding:42px 20px 25px;
-  background:radial-gradient(ellipse at top,#153958 0%,transparent 70%);
+  padding:65px 20px 45px;
+  background:radial-gradient(ellipse at top,#153958,transparent 70%);
 }
 
 .hero h1 {
-  font-size:clamp(30px,5vw,48px);
+  font-size:clamp(34px,6vw,65px);
   margin:0;
 }
 
-.hero h1 span { color:var(--blue); }
+.hero h1 span {color:var(--blue)}
 
 .hero p {
   color:var(--muted);
-  line-height:2;
   max-width:700px;
-  margin:12px auto;
+  margin:15px auto;
+  line-height:2;
 }
 
 .container {
   width:min(1200px,92%);
   margin:auto;
-  padding:20px 0 55px;
+  padding:25px 0 55px;
 }
 
-.section-heading {
-  font-size:21px;
-  margin:18px 0;
+.heading {
+  font-size:23px;
+  margin:20px 0;
 }
 
-.lab-layout {
+.lab {
   display:grid;
   grid-template-columns:1fr 300px;
   gap:18px;
 }
 
 .viewer {
+  height:510px;
   position:relative;
-  height:490px;
-  min-height:350px;
+  overflow:hidden;
   border:1px solid var(--border);
   border-radius:18px;
-  overflow:hidden;
   background:radial-gradient(ellipse at center,#193c59,#091625 75%);
 }
 
@@ -111,16 +109,15 @@ header {
   width:100%;
   height:100%;
   display:block;
-  touch-action:pan-y;
 }
 
 .viewer-label {
   position:absolute;
-  top:14px;
+  top:15px;
   right:15px;
   background:#07111fcc;
   border:1px solid #365570;
-  padding:8px 13px;
+  padding:8px 12px;
   border-radius:9px;
   font-size:12px;
   pointer-events:none;
@@ -138,7 +135,7 @@ header {
   pointer-events:none;
 }
 
-.side {
+.sidebar {
   display:flex;
   flex-direction:column;
   gap:13px;
@@ -157,53 +154,51 @@ header {
 }
 
 .voltage {
-  font-size:38px;
+  font-size:40px;
   color:var(--green);
   font-weight:800;
+  text-align:center;
+  direction:ltr;
+}
+
+.small {
+  font-size:12px;
+  color:var(--muted);
+  line-height:1.9;
+}
+
+.equation {
   direction:ltr;
   text-align:center;
+  background:#081827;
+  padding:13px;
+  border-radius:9px;
+  margin-top:10px;
+  font-size:16px;
+  overflow-wrap:anywhere;
 }
-
-.voltage-caption {
-  text-align:center;
-  color:var(--muted);
-  font-size:11px;
-}
-
-.status {
-  display:flex;
-  justify-content:space-between;
-  color:var(--muted);
-  font-size:13px;
-  margin-top:12px;
-}
-
-.status strong { color:var(--green); }
 
 .controls {
   display:flex;
-  flex-wrap:wrap;
   gap:9px;
-  margin-top:16px;
+  flex-wrap:wrap;
+  margin-top:15px;
 }
 
 button {
-  border:1px solid var(--blue);
   background:var(--blue);
   color:#07111f;
+  border:1px solid var(--blue);
   border-radius:9px;
-  padding:11px 19px;
+  padding:11px 18px;
   font-family:inherit;
   font-weight:800;
   cursor:pointer;
-  transition:.2s;
 }
 
-button:hover { filter:brightness(1.12); }
-
 button.secondary {
-  color:var(--blue);
   background:transparent;
+  color:var(--blue);
 }
 
 button:disabled {
@@ -222,7 +217,7 @@ button:disabled {
   background:var(--panel);
   border:1px solid var(--border);
   border-radius:14px;
-  padding:17px;
+  padding:18px;
 }
 
 .info-card h3 {
@@ -232,56 +227,24 @@ button:disabled {
 
 .info-card p {
   font-size:13px;
-  line-height:1.9;
   color:var(--muted);
+  line-height:1.9;
   margin:0;
-}
-
-.equation {
-  direction:ltr;
-  text-align:center;
-  background:#081827;
-  border:1px solid #29445d;
-  border-radius:10px;
-  padding:13px 8px;
-  font-size:17px;
-  margin-top:12px;
-  overflow-wrap:anywhere;
 }
 
 .explanation {
   display:none;
-  margin-top:18px;
+  margin-top:20px;
+  padding:20px;
   border:1px solid #2787a9;
   background:#0b2436;
   border-radius:15px;
-  padding:20px;
   line-height:2;
 }
 
-.explanation.show { display:block; }
+.explanation.show {display:block}
 
-.explanation h3 { color:var(--cyan); }
-
-.explanation li { margin:8px 0; }
-
-.legend {
-  display:flex;
-  justify-content:center;
-  flex-wrap:wrap;
-  gap:20px;
-  margin-top:13px;
-  font-size:12px;
-  color:var(--muted);
-}
-
-.dot {
-  display:inline-block;
-  width:9px;
-  height:9px;
-  border-radius:50%;
-  margin-left:5px;
-}
+.explanation h3 {color:var(--cyan)}
 
 footer {
   text-align:center;
@@ -292,10 +255,9 @@ footer {
 }
 
 @media(max-width:800px) {
-  .lab-layout { grid-template-columns:1fr; }
-  .viewer { height:390px; }
-  .info-grid { grid-template-columns:1fr; }
-  header { padding:15px 4%; }
+  .lab {grid-template-columns:1fr}
+  .viewer {height:390px}
+  .info-grid {grid-template-columns:1fr}
 }
 </style>
 </head>
@@ -304,185 +266,127 @@ footer {
 
 <header>
   <div class="logo">ElectroChem Lab</div>
-  <div class="header-tag">مختبر الكيمياء الكهربائية</div>
+  <span>المختبر الكهروكيميائي</span>
 </header>
 
 <section class="hero">
   <h1>من الإلكترون <span>إلى الطاقة</span></h1>
   <p>
-    ادخل إلى العالم المجهري للخلايا الكهروكيميائية،
-    واستكشف كيف تتحول الطاقة الكيميائية إلى طاقة كهربائية
-    من خلال تفاعلات الأكسدة والاختزال.
+    اكتشف كيف تتحول الطاقة الكيميائية إلى طاقة كهربائية،
+    واستكشف أسرار الأكسدة والاختزال داخل خلية دانيال.
   </p>
 </section>
 
 <main class="container">
 
-  <h2 class="section-heading">المختبر التفاعلي | خلية دانيال</h2>
+<h2 class="heading">المختبر التفاعلي | خلية دانيال</h2>
 
-  <div class="lab-layout">
+<div class="lab">
 
-    <section>
-      <div class="viewer">
-        <canvas id="scene"></canvas>
-        <div class="viewer-label">3D INTERACTIVE SIMULATION</div>
-        <div class="viewer-help">اسحب لتدوير النموذج • عجلة الفأرة للتكبير</div>
-      </div>
+  <section>
+    <div class="viewer">
+      <canvas id="scene"></canvas>
+      <div class="viewer-label">3D ELECTROCHEMISTRY LAB</div>
+      <div class="viewer-help">اسحب بالماوس للتدوير • عجلة الماوس للتكبير</div>
+    </div>
 
-      <div class="legend">
-        <span><i class="dot" style="background:#d6a34b"></i>قطب الزنك</span>
-        <span><i class="dot" style="background:#c77b48"></i>قطب النحاس</span>
-        <span><i class="dot" style="background:#38bdf8"></i>الإلكترونات</span>
-        <span><i class="dot" style="background:#4ade80"></i>الأيونات</span>
-      </div>
+    <div class="controls">
+      <button id="startBtn">▶ تشغيل التفاعل</button>
+      <button id="pauseBtn" class="secondary" disabled>Ⅱ إيقاف</button>
+      <button id="resetBtn" class="secondary">↻ إعادة التجربة</button>
+      <button id="explainBtn" class="secondary">فسّر ما يحدث</button>
+    </div>
+  </section>
 
-      <div class="controls">
-        <button id="startBtn">▶ تشغيل التفاعل</button>
-        <button id="pauseBtn" class="secondary" disabled>Ⅱ إيقاف مؤقت</button>
-        <button id="resetBtn" class="secondary">↻ إعادة التجربة</button>
-        <button id="explainBtn" class="secondary">فسّر ما يحدث</button>
-      </div>
-    </section>
+  <aside class="sidebar">
 
-    <aside class="side">
+    <div class="panel">
+      <h3>جهد الخلية القياسي</h3>
+      <div class="voltage">1.10 V</div>
+      <p class="small">القيمة النظرية عند 25°C وتراكيز قياسية.</p>
+      <p class="small">حالة التفاعل: <strong id="status">جاهز</strong></p>
+      <p class="small">حركة الإلكترونات: <strong id="electronStatus">متوقفة</strong></p>
+    </div>
 
-      <div class="panel">
-        <h3>جهد الخلية الكهربائي</h3>
-        <div class="voltage" id="voltage">1.10 V</div>
-        <div class="voltage-caption">قيمة نظرية في الظروف القياسية عند 25°C</div>
+    <div class="panel">
+      <h3>الأنود | الزنك</h3>
+      <div class="equation">Zn → Zn²⁺ + 2e⁻</div>
+      <p class="small">تحدث الأكسدة ويفقد الزنك إلكترونين.</p>
+    </div>
 
-        <div class="status">
-          <span>حالة التفاعل</span>
-          <strong id="status">جاهز</strong>
-        </div>
+    <div class="panel">
+      <h3>الكاثود | النحاس</h3>
+      <div class="equation">Cu²⁺ + 2e⁻ → Cu</div>
+      <p class="small">تحدث عملية الاختزال وتترسب ذرات النحاس.</p>
+    </div>
 
-        <div class="status">
-          <span>انتقال الإلكترونات</span>
-          <strong id="electronStatus">متوقف</strong>
-        </div>
-      </div>
+  </aside>
+</div>
 
-      <div class="panel">
-        <h3>القطب السالب | الأنود</h3>
-        <p style="color:#d6a34b;margin:0;font-weight:700">الزنك Zn</p>
-        <div class="equation">Zn → Zn²⁺ + 2e⁻</div>
-        <p style="color:var(--muted);font-size:12px;line-height:1.8">
-          يفقد الزنك الإلكترونات ويتحول إلى أيونات في المحلول.
-        </p>
-      </div>
+<div class="info-grid">
 
-      <div class="panel">
-        <h3>القطب الموجب | الكاثود</h3>
-        <p style="color:#e5a17b;margin:0;font-weight:700">النحاس Cu</p>
-        <div class="equation">Cu²⁺ + 2e⁻ → Cu</div>
-        <p style="color:var(--muted);font-size:12px;line-height:1.8">
-          تكتسب أيونات النحاس الإلكترونات وتترسب على القطب.
-        </p>
-      </div>
-
-    </aside>
+  <div class="info-card">
+    <h3>⚛️ انتقال الإلكترونات</h3>
+    <p>تنتقل الإلكترونات عبر السلك الخارجي من قطب الزنك إلى قطب النحاس.</p>
   </div>
 
-  <section class="info-grid">
+  <div class="info-card">
+    <h3>🧪 الجسر الملحي</h3>
+    <p>يسمح بانتقال الأيونات للمحافظة على التعادل الكهربائي في نصفي الخلية.</p>
+  </div>
 
-    <div class="info-card">
-      <h3>⚛️ انتقال الإلكترونات</h3>
-      <p>
-        تنتقل الإلكترونات عبر الدائرة الخارجية من قطب الزنك
-        إلى قطب النحاس، نتيجة فرق الجهد بين القطبين.
-      </p>
-    </div>
+  <div class="info-card">
+    <h3>⚡ تحوّل الطاقة</h3>
+    <p>تتحول الطاقة الكيميائية للتفاعل التلقائي إلى طاقة كهربائية.</p>
+  </div>
 
-    <div class="info-card">
-      <h3>🧪 دور الجسر الملحي</h3>
-      <p>
-        يسمح بانتقال الأيونات للمحافظة على التعادل الكهربائي.
-        تتحرك الأنيونات نحو حجرة الأنود والكاتيونات نحو حجرة الكاثود.
-      </p>
-    </div>
+</div>
 
-    <div class="info-card">
-      <h3>⚡ تحوّل الطاقة</h3>
-      <p>
-        تتحول الطاقة الكيميائية الناتجة عن التفاعل التلقائي
-        إلى طاقة كهربائية يمكن الاستفادة منها في الدائرة الخارجية.
-      </p>
-    </div>
+<section id="explanation" class="explanation">
+  <h3>التفسير العلمي</h3>
+  <p>
+    يتأكسد الزنك عند الأنود، فيتحول إلى أيونات Zn²⁺
+    ويطلق إلكترونين ينتقلان عبر السلك إلى قطب النحاس.
+  </p>
+  <p>
+    عند الكاثود تكتسب أيونات النحاس Cu²⁺ الإلكترونات
+    وتتحول إلى ذرات نحاس صلب تترسب على سطح القطب.
+  </p>
+  <p>
+    ينتقل الأنيون في الجسر الملحي نحو حجرة الزنك،
+    بينما ينتقل الكاتيون نحو حجرة النحاس للمحافظة على التعادل الكهربائي.
+  </p>
+  <div class="equation">
+    Zn(s) + Cu²⁺(aq) → Zn²⁺(aq) + Cu(s)
+  </div>
+  <h3>سبب تلقائية التفاعل</h3>
+  <p>
+    جهد الخلية القياسي موجب (+1.10 V)، ولذلك تكون
+    طاقة غيبس الحرة القياسية سالبة.
+  </p>
+  <div class="equation">ΔG° = −nFE°cell</div>
+  <p class="small">
+    المشهد المرئي نموذج توضيحي، ولا يمثل قياسًا تجريبيًا مباشرًا
+    لحركة الأيونات أو تغير كتلة الأقطاب.
+  </p>
+</section>
 
-  </section>
-
-  <section id="explanation" class="explanation">
-    <h3>التفسير العلمي للتفاعل</h3>
-    <p>
-      تعمل خلية دانيال نتيجة حدوث تفاعل أكسدة واختزال تلقائي.
-      يمتلك الزنك ميلًا أكبر للأكسدة مقارنة بالنحاس في هذه الظروف.
-    </p>
-
-    <ol>
-      <li>
-        <strong>عند الأنود:</strong>
-        تفقد ذرة الزنك إلكترونين وتتحول إلى أيون Zn²⁺،
-        فيزداد تركيز أيونات الزنك في المحلول.
-      </li>
-      <li>
-        <strong>في السلك:</strong>
-        تنتقل الإلكترونات الناتجة من أكسدة الزنك عبر الدائرة
-        الخارجية باتجاه قطب النحاس.
-      </li>
-      <li>
-        <strong>عند الكاثود:</strong>
-        تكتسب أيونات Cu²⁺ إلكترونين وتتحول إلى نحاس صلب
-        يترسب على سطح القطب.
-      </li>
-      <li>
-        <strong>في الجسر الملحي:</strong>
-        تنتقل الأنيونات إلى حجرة الزنك والكاتيونات إلى
-        حجرة النحاس للمحافظة على التعادل الكهربائي.
-      </li>
-    </ol>
-
-    <h3>المعادلة الأيونية الكلية</h3>
-    <div class="equation">
-      Zn(s) + Cu²⁺(aq) → Zn²⁺(aq) + Cu(s)
-    </div>
-
-    <h3>لماذا يحدث التفاعل؟</h3>
-    <p>
-      لأن جهد الخلية القياسي موجب (+1.10 V)، تكون قيمة
-      التغير في طاقة غيبس القياسية سالبة، وهذا يدل على
-      تلقائية التفاعل في الظروف القياسية.
-    </p>
-
-    <div class="equation">
-      ΔG° = −nFE°cell
-    </div>
-
-    <p style="color:var(--muted);font-size:12px">
-      المحاكاة تمثيل توضيحي للعمليات المجهرية وليست قياسًا
-      تجريبيًا مباشرًا لسرعة انتقال الأيونات أو تغير كتلة الأقطاب.
-    </p>
-  </section>
-
-  <section class="panel" style="margin-top:20px">
-    <h3>المعادلة الكلية وجهد الخلية</h3>
-    <div class="equation">
-      E°cell = E°cathode − E°anode
-    </div>
-    <div class="equation">
-      E°cell = (+0.34) − (−0.76) = +1.10 V
-    </div>
-    <p style="color:var(--muted);font-size:12px;line-height:1.8">
-      الجهود المعروضة هي جهود اختزال قياسية مقارنة بقطب
-      الهيدروجين القياسي، عند درجة حرارة 25°C.
-    </p>
-  </section>
+<div class="panel" style="margin-top:20px">
+  <h3>حساب جهد الخلية القياسي</h3>
+  <div class="equation">E°cell = E°cathode − E°anode</div>
+  <div class="equation">E°cell = 0.34 − (−0.76) = 1.10 V</div>
+  <p class="small">
+    القيم المستخدمة هي جهود الاختزال القياسية مقارنة بقطب الهيدروجين القياسي.
+  </p>
+</div>
 
 </main>
 
 <footer>
-  ElectroChem Lab | مشروع تعليمي تفاعلي في الكيمياء الكهربائية
+ElectroChem Lab | من الإلكترون إلى الطاقة
 </footer>
-
+</body>
+  
 <script type="module">
 import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
@@ -493,27 +397,20 @@ const scene = new THREE.Scene();
 scene.background = new THREE.Color('#091625');
 
 const camera = new THREE.PerspectiveCamera(
-  45,
-  canvas.clientWidth / canvas.clientHeight,
-  0.1,
-  100
+  45, canvas.clientWidth / canvas.clientHeight, 0.1, 100
 );
-camera.position.set(8, 6, 10);
+camera.position.set(8,6,10);
 
 const renderer = new THREE.WebGLRenderer({
   canvas,
   antialias:true
 });
-renderer.setPixelRatio(Math.min(window.devicePixelRatio,2));
+renderer.setPixelRatio(Math.min(devicePixelRatio,2));
 renderer.setSize(canvas.clientWidth,canvas.clientHeight);
-renderer.shadowMap.enabled = true;
-renderer.shadowMap.type = THREE.PCFSoftShadowMap;
 
 const controls = new OrbitControls(camera,renderer.domElement);
 controls.enableDamping = true;
-controls.target.set(0,1.2,0);
-controls.minDistance = 6;
-controls.maxDistance = 18;
+controls.target.set(0,1.5,0);
 
 scene.add(new THREE.AmbientLight(0xffffff,1.5));
 
@@ -521,104 +418,78 @@ const light = new THREE.DirectionalLight(0xffffff,2.5);
 light.position.set(5,10,7);
 scene.add(light);
 
-const blueLight = new THREE.PointLight(0x38bdf8,30,15);
-blueLight.position.set(0,4,2);
-scene.add(blueLight);
-
-const floor = new THREE.Mesh(
-  new THREE.PlaneGeometry(30,30),
-  new THREE.MeshStandardMaterial({
-    color:'#10263a',
-    roughness:.8
-  })
-);
-floor.rotation.x=-Math.PI/2;
-floor.position.y=-.05;
-scene.add(floor);
-
-function makeMaterial(color,metalness=.2,roughness=.35) {
+function material(color,metalness=0.2,roughness=0.35) {
   return new THREE.MeshStandardMaterial({
-    color,
-    metalness,
-    roughness
+    color,metalness,roughness
   });
 }
 
-function cylinder(radiusTop,radiusBottom,height,material,x,y,z) {
-  const mesh=new THREE.Mesh(
-    new THREE.CylinderGeometry(radiusTop,radiusBottom,height,48),
-    material
+function cylinder(rt,rb,h,mat,x,y,z) {
+  const mesh = new THREE.Mesh(
+    new THREE.CylinderGeometry(rt,rb,h,48),
+    mat
   );
   mesh.position.set(x,y,z);
-  mesh.castShadow=true;
-  mesh.receiveShadow=true;
   scene.add(mesh);
   return mesh;
 }
 
-function makeContainer(x,color) {
-  const glass=makeMaterial('#8bb8d1',.05,.18);
-  glass.transparent=true;
-  glass.opacity=.16;
+const floor = new THREE.Mesh(
+  new THREE.PlaneGeometry(30,30),
+  material('#10263a')
+);
+floor.rotation.x=-Math.PI/2;
+floor.position.y=-0.1;
+scene.add(floor);
 
-  const body=new THREE.Mesh(
+function makeBeaker(x,color) {
+  const glass = new THREE.Mesh(
     new THREE.CylinderGeometry(1,1,2.2,48,1,true),
-    glass
+    new THREE.MeshStandardMaterial({
+      color:'#9bcde4',
+      transparent:true,
+      opacity:.24,
+      side:THREE.DoubleSide
+    })
   );
-  body.position.set(x,1.1,0);
-  scene.add(body);
+  glass.position.set(x,1.1,0);
+  scene.add(glass);
 
-  const bottom=cylinder(.99,.99,.12,makeMaterial('#9dc5d8',.1,.25),x,.05,0);
-  bottom.material.transparent=true;
-  bottom.material.opacity=.5;
+  cylinder(.98,.98,.12,material('#8db7ca'),x,.05,0);
 
-  const solution=cylinder(.94,.94,1.55,
-    makeMaterial(color,.05,.22),x,.88,0);
-  solution.material.transparent=true;
-  solution.material.opacity=.55;
+  const liquid = cylinder(
+    .94,.94,1.55,
+    new THREE.MeshStandardMaterial({
+      color,
+      transparent:true,
+      opacity:.48
+    }),
+    x,.88,0
+  );
 
-  const rim=new THREE.Mesh(
-    new THREE.TorusGeometry(1,.045,12,64),
-    makeMaterial('#b8d9e8',.2,.2)
+  const rim = new THREE.Mesh(
+    new THREE.TorusGeometry(1,.04,12,64),
+    material('#c1dce9')
   );
   rim.rotation.x=Math.PI/2;
   rim.position.set(x,2.2,0);
   scene.add(rim);
 
-  return {body,solution};
+  return {glass,liquid};
 }
 
-const left=makeContainer(-2.3,'#c79b42');
-const right=makeContainer(2.3,'#2387bc');
+makeBeaker(-2.3,'#c79b42');
+makeBeaker(2.3,'#2387bc');
 
-const zinc=cylinder(.12,.12,2.4,makeMaterial('#d6a34b',.85,.2),-2.3,2.9,0);
-const copper=cylinder(.12,.12,2.4,makeMaterial('#ce7950',.8,.22),2.3,2.9,0);
-
-// Labels
-function label(text,x,y,z,color) {
-  const canvas=document.createElement('canvas');
-  canvas.width=512;
-  canvas.height=128;
-  const ctx=canvas.getContext('2d');
-  ctx.fillStyle=color;
-  ctx.font='bold 48px Arial';
-  ctx.textAlign='center';
-  ctx.fillText(text,256,80);
-
-  const texture=new THREE.CanvasTexture(canvas);
-  const sprite=new THREE.Sprite(
-    new THREE.SpriteMaterial({map:texture,transparent:true})
-  );
-  sprite.position.set(x,y,z);
-  sprite.scale.set(2.3,.58,1);
-  scene.add(sprite);
-}
-
-label('ZINC  |  Zn',-2.3,4.6,0,'#e8bb65');
-label('COPPER  |  Cu',2.3,4.6,0,'#f1a47c');
+const zinc = cylinder(
+  .13,.13,2.4,material('#d6a34b',.9,.2),-2.3,2.9,0
+);
+const copper = cylinder(
+  .13,.13,2.4,material('#ce7950',.9,.2),2.3,2.9,0
+);
 
 // Salt bridge
-const bridgeCurve=new THREE.CatmullRomCurve3([
+const bridgeCurve = new THREE.CatmullRomCurve3([
   new THREE.Vector3(-2.3,3.7,0),
   new THREE.Vector3(-2.3,4.5,0),
   new THREE.Vector3(-1.4,4.8,0),
@@ -628,14 +499,13 @@ const bridgeCurve=new THREE.CatmullRomCurve3([
   new THREE.Vector3(2.3,3.7,0)
 ]);
 
-const bridge=new THREE.Mesh(
+scene.add(new THREE.Mesh(
   new THREE.TubeGeometry(bridgeCurve,80,.11,16,false),
-  makeMaterial('#9bd5ed',.1,.25)
-);
-scene.add(bridge);
+  material('#9bd5ed')
+));
 
 // External wire
-const wireCurve=new THREE.CatmullRomCurve3([
+const wireCurve = new THREE.CatmullRomCurve3([
   new THREE.Vector3(-2.3,4.1,0),
   new THREE.Vector3(-2.3,5.5,0),
   new THREE.Vector3(-1.3,5.8,0),
@@ -645,144 +515,137 @@ const wireCurve=new THREE.CatmullRomCurve3([
   new THREE.Vector3(2.3,4.1,0)
 ]);
 
-const wire=new THREE.Mesh(
+scene.add(new THREE.Mesh(
   new THREE.TubeGeometry(wireCurve,80,.045,10,false),
-  makeMaterial('#7e9aaf',.7,.25)
-);
-scene.add(wire);
+  material('#7e9aaf',.8,.25)
+));
 
-// Voltmeter
-const meter=new THREE.Group();
-const meterBody=new THREE.Mesh(
-  new THREE.BoxGeometry(1.3,.65,.35),
-  makeMaterial('#18334b',.4,.3)
-);
-meter.add(meterBody);
+// Label generator
+function label(text,x,y,color) {
+  const c=document.createElement('canvas');
+  c.width=512;
+  c.height=128;
+  const ctx=c.getContext('2d');
+  ctx.fillStyle=color;
+  ctx.font='bold 48px Arial';
+  ctx.textAlign='center';
+  ctx.fillText(text,256,80);
 
-const screen=new THREE.Mesh(
-  new THREE.BoxGeometry(.9,.3,.025),
-  new THREE.MeshBasicMaterial({color:'#43e58a'})
-);
-screen.position.z=.19;
-meter.add(screen);
-meter.position.set(0,6.05,0);
-scene.add(meter);
-
-// Electron particles on the external circuit
-const electronMaterial=new THREE.MeshBasicMaterial({color:'#38bdf8'});
-const electrons=[];
-
-for(let i=0;i<12;i++){
-  const particle=new THREE.Mesh(
-    new THREE.SphereGeometry(.075,16,16),
-    electronMaterial
+  const texture=new THREE.CanvasTexture(c);
+  const sprite=new THREE.Sprite(
+    new THREE.SpriteMaterial({map:texture,transparent:true})
   );
-  scene.add(particle);
-  electrons.push(particle);
+  sprite.position.set(x,y,0);
+  sprite.scale.set(2.5,.65,1);
+  scene.add(sprite);
 }
 
-// Ions in solution: illustrative particles
-const ionGroup=new THREE.Group();
-scene.add(ionGroup);
+label('ZINC | Zn',-2.3,4.6,'#e8bb65');
+label('COPPER | Cu',2.3,4.6,'#f1a47c');
 
-const ionMaterial=new THREE.MeshBasicMaterial({color:'#4ade80'});
-const ionMaterial2=new THREE.MeshBasicMaterial({color:'#fbbf24'});
+// Electron particles
+const electrons=[];
+const electronMat=new THREE.MeshBasicMaterial({color:'#38bdf8'});
 
-for(let i=0;i<20;i++){
+for(let i=0;i<12;i++) {
+  const p=new THREE.Mesh(
+    new THREE.SphereGeometry(.075,16,16),
+    electronMat
+  );
+  p.position.copy(wireCurve.getPoint(i/12));
+  scene.add(p);
+  electrons.push(p);
+}
+
+// Illustrative ions in solution
+const ions=[];
+for(let i=0;i<24;i++) {
   const side=i%2===0?-2.3:2.3;
-  const particle=new THREE.Mesh(
-    new THREE.SphereGeometry(.045,12,12),
-    i%2===0?ionMaterial:ionMaterial2
+  const p=new THREE.Mesh(
+    new THREE.SphereGeometry(.055,12,12),
+    new THREE.MeshBasicMaterial({
+      color:i%2===0?'#4ade80':'#fbbf24'
+    })
   );
-  particle.position.set(
-    side+(Math.random()-.5)*1.4,
+  p.position.set(
+    side+(Math.random()-.5)*1.3,
     .3+Math.random()*1.5,
-    (Math.random()-.5)*1.4
+    (Math.random()-.5)*1.3
   );
-  ionGroup.add(particle);
+  scene.add(p);
+  ions.push(p);
 }
 
 let running=false;
 let progress=0;
-let clock=new THREE.Clock();
+let lastTime=0;
 
-const startBtn=document.getElementById('startBtn');
-const pauseBtn=document.getElementById('pauseBtn');
-const resetBtn=document.getElementById('resetBtn');
-const explainBtn=document.getElementById('explainBtn');
-const explanation=document.getElementById('explanation');
+const start=document.getElementById('startBtn');
+const pause=document.getElementById('pauseBtn');
+const reset=document.getElementById('resetBtn');
 
 function updateUI() {
   document.getElementById('status').textContent=
     running?'يعمل':'متوقف';
 
   document.getElementById('electronStatus').textContent=
-    running?'تتحرك':'متوقف';
+    running?'تتحرك':'متوقفة';
 
-  startBtn.disabled=running;
-  pauseBtn.disabled=!running;
+  start.disabled=running;
+  pause.disabled=!running;
 }
 
-startBtn.addEventListener('click',()=>{
+start.addEventListener('click',()=>{
   running=true;
   updateUI();
 });
 
-pauseBtn.addEventListener('click',()=>{
+pause.addEventListener('click',()=>{
   running=false;
   updateUI();
 });
 
-resetBtn.addEventListener('click',()=>{
+reset.addEventListener('click',()=>{
   running=false;
   progress=0;
   updateUI();
   electrons.forEach((p,i)=>{
     p.position.copy(wireCurve.getPoint(i/electrons.length));
   });
-  explanation.classList.remove('show');
+  ions.forEach((p,i)=>{
+    p.position.y=.3+(i%12)*.1;
+  });
 });
 
-explainBtn.addEventListener('click',()=>{
-  explanation.classList.toggle('show');
-  explainBtn.textContent=explanation.classList.contains('show')
-    ?'إخفاء التفسير'
-    :'فسّر ما يحدث';
+document.getElementById('explainBtn').addEventListener('click',()=>{
+  document.getElementById('explanation').classList.toggle('show');
 });
 
-function animate() {
+function animate(time) {
   requestAnimationFrame(animate);
 
-  const delta=Math.min(clock.getDelta(),.05);
+  const delta=Math.min((time-lastTime)/1000,.05);
+  lastTime=time;
 
   if(running) {
     progress+=delta*.12;
 
-    electrons.forEach((particle,i)=>{
+    electrons.forEach((p,i)=>{
       const t=(progress+i/electrons.length)%1;
-      particle.position.copy(wireCurve.getPoint(t));
+      p.position.copy(wireCurve.getPoint(t));
     });
 
-    ionGroup.children.forEach((ion,i)=>{
-      ion.position.y+=Math.sin(progress*8+i)*delta*.06;
+    ions.forEach((p,i)=>{
+      p.position.y+=Math.sin(time*.002+i)*delta*.08;
     });
-
-    zinc.rotation.y+=delta*.05;
-    copper.rotation.y+=delta*.05;
   }
 
   controls.update();
   renderer.render(scene,camera);
 }
 
-animate();
+requestAnimationFrame(animate);
 
-// Initial electron positions
-electrons.forEach((p,i)=>{
-  p.position.copy(wireCurve.getPoint(i/electrons.length));
-});
-
-// Responsive renderer
 const resizeObserver=new ResizeObserver(()=>{
   const w=canvas.clientWidth;
   const h=canvas.clientHeight;
@@ -793,6 +656,7 @@ const resizeObserver=new ResizeObserver(()=>{
 });
 resizeObserver.observe(canvas);
 </script>
-
 </body>
+</html>
+
 </html>
